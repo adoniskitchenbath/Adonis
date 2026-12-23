@@ -1,5 +1,6 @@
 /**
- * Meta Conversions API: server-side "Lead" events for the kitchens landing page.
+ * Meta Conversions API: server-side "Lead" events for the kitchens and bathrooms
+ * landing pages.
  *
  * Trigger: Netlify's `formSubmitted` platform event. It fires only after Netlify
  * Forms has accepted a submission and it has passed spam filtering, and it is
@@ -18,11 +19,16 @@ import { isIP } from 'node:net'
 // when Meta releases a newer version, without a code change.
 const DEFAULT_GRAPH_API_VERSION = 'v24.0'
 
-// Only submissions from this landing page are sent to Meta.
-const TRACKED_LANDING_PAGE = 'kitchens'
-const TRACKED_FORM_NAMES = new Set(['kitchen and bathroom-consultation'])
+// Only submissions from these landing pages are sent to Meta. Keyed by the form's
+// hidden "landing_page" value.
+const TRACKED_PAGES = new Map([
+  [
+    'kitchens',
+    { formName: 'kitchen and bathroom-consultation', sourceUrl: 'https://landing.adoniskitchenbath.com/kitchens/' },
+  ],
+  ['bathrooms', { formName: 'bathroom-consultation', sourceUrl: 'https://landing.adoniskitchenbath.com/bathrooms/' }],
+])
 
-const DEFAULT_SOURCE_URL = 'https://landing.adoniskitchenbath.com/kitchens/'
 const ALLOWED_SOURCE_HOSTS = ['landing.adoniskitchenbath.com']
 const ALLOWED_SOURCE_HOST_SUFFIX = '--eloquent-speculoos-83d106.netlify.app'
 const NETLIFY_DEFAULT_HOST = 'eloquent-speculoos-83d106.netlify.app'
@@ -58,7 +64,7 @@ const normalizeEmail = (raw: string): string | null => {
   return email.length <= 254 && EMAIL_RE.test(email) ? email : null
 }
 
-// Meta expects digits only, including the country code. Numbers on this page are
+// Meta expects digits only, including the country code. Numbers on these pages are
 // US numbers, so 10-digit numbers get the "1" country code prepended.
 const normalizePhone = (raw: string): string | null => {
   let digits = raw.replace(/\D/g, '')
@@ -67,7 +73,7 @@ const normalizePhone = (raw: string): string | null => {
   return digits.length >= 11 && digits.length <= 15 ? digits : null
 }
 
-const sourceUrl = (raw: string): string => {
+const sourceUrl = (raw: string, fallback: string): string => {
   try {
     const url = new URL(raw)
     const host = url.hostname
@@ -75,9 +81,9 @@ const sourceUrl = (raw: string): string => {
       ALLOWED_SOURCE_HOSTS.includes(host) || host === NETLIFY_DEFAULT_HOST || host.endsWith(ALLOWED_SOURCE_HOST_SUFFIX)
     // Only origin + path: query strings can contain click IDs and other identifiers
     // that are already sent through the dedicated fbc field.
-    return url.protocol === 'https:' && allowed ? `${url.origin}${url.pathname}` : DEFAULT_SOURCE_URL
+    return url.protocol === 'https:' && allowed ? `${url.origin}${url.pathname}` : fallback
   } catch {
-    return DEFAULT_SOURCE_URL
+    return fallback
   }
 }
 
@@ -134,10 +140,11 @@ const releaseEventId = async (eventId: string) => {
 }
 
 const sendLeadToMeta = async (data: Record<string, string>) => {
-  // Only the kitchens landing page form carries tracking fields.
+  // Only the kitchens and bathrooms landing page forms carry tracking fields.
+  const page = TRACKED_PAGES.get(field(data, 'landing_page'))
+  if (!page) return
   const formName = field(data, 'form-name') || field(data, 'form_name')
-  if (formName && !TRACKED_FORM_NAMES.has(formName)) return
-  if (field(data, 'landing_page') !== TRACKED_LANDING_PAGE) return
+  if (formName && formName !== page.formName) return
 
   const eventId = field(data, 'meta_event_id', 64)
   if (!eventId) return // Browser had no JS, or the visitor opted out.
@@ -178,7 +185,7 @@ const sendLeadToMeta = async (data: Record<string, string>) => {
         event_time: Math.floor(Date.now() / 1000),
         event_id: eventId,
         action_source: 'website',
-        event_source_url: sourceUrl(field(data, 'landing_url', 2000)),
+        event_source_url: sourceUrl(field(data, 'landing_url', 2000), page.sourceUrl),
         user_data: userData,
       },
     ],
