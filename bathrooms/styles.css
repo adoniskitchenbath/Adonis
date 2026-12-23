@@ -52,29 +52,71 @@ a {
   background: var(--navy);
 }
 
+/* Blue vignette sits behind the banner copy on the left only, then fades out
+   gradually so the right-hand side shows the bathroom photo unobscured. */
 .hero-bg {
   position: absolute;
   inset: 0;
+}
+
+.hero-bg::before,
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg::before {
+  background: url("assets/hero-bathroom.jpg") center / cover no-repeat;
+}
+
+.hero-bg::after {
   background:
-    linear-gradient(90deg, rgba(3, 9, 15, 0.98) 0%, rgba(4, 13, 21, 0.86) 36%, rgba(4, 13, 21, 0.48) 67%, rgba(3, 9, 15, 0.92) 100%),
-    url("assets/hero-bathroom.jpg") center / cover no-repeat;
-  filter: saturate(0.9) contrast(1.05) brightness(0.86);
-  transform: scale(1.02);
+    linear-gradient(90deg,
+      rgba(4, 18, 34, 0.96) 0%,
+      rgba(5, 22, 40, 0.9) 30%,
+      rgba(6, 26, 46, 0.72) 44%,
+      rgba(6, 28, 50, 0.4) 56%,
+      rgba(6, 28, 50, 0.14) 66%,
+      rgba(6, 28, 50, 0) 76%),
+    linear-gradient(180deg, rgba(4, 18, 34, 0.35) 0%, rgba(4, 18, 34, 0) 22%);
+}
+
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 28px;
+}
+
+.hero-photo {
+  display: none;
+  margin: 0;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
 }
 
 .hero-grid {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 378px;
-  gap: 64px;
-  min-height: 660px;
-  padding: 28px 0 34px;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 580px;
+  padding: 0 0 40px;
 }
 
 .hero-copy {
   align-self: start;
-  max-width: 705px;
+  max-width: 700px;
 }
 
 .logo {
@@ -103,7 +145,8 @@ a {
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(50px, 4.8vw, 72px);
+  max-width: 640px;
+  font-size: clamp(46px, 4.2vw, 62px);
   line-height: 1.02;
   letter-spacing: 0;
   font-weight: 400;
@@ -145,7 +188,7 @@ a {
 .hero-cue {
   display: inline-flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   margin: 0;
   color: #ffffff;
   font-family: var(--font-button);
@@ -157,9 +200,15 @@ a {
 
 .hero-cue-arrow {
   flex: none;
-  width: clamp(84px, 8vw, 112px);
-  height: 26px;
+  width: 16px;
+  height: 40px;
   color: var(--blue-bright);
+}
+
+.hero-cue:hover span,
+.hero-cue:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .hero-cue-arrow path {
@@ -182,7 +231,7 @@ a {
     }
 
     50% {
-      transform: translateX(12px);
+      transform: translateY(8px);
     }
   }
 }
@@ -282,23 +331,31 @@ a {
   letter-spacing: 2px;
 }
 
-.hero-panel {
-  align-self: start;
-}
-
 .top-contact {
   display: flex;
   justify-content: flex-end;
   gap: 24px;
   height: 43px;
   align-items: center;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: rgba(4, 18, 34, 0.62);
   font-family: var(--font-accent);
   font-size: 13px;
   font-weight: 800;
 }
 
+/* Consultation form now lives in its own band directly below the banner. */
+.consultation-section {
+  padding: 44px 0;
+  color: #ffffff;
+  background: radial-gradient(circle at 50% -30%, #123150, #06131f 72%);
+}
+
 .consult-card {
-  padding: 27px 27px 19px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 36px 22px;
   border: 1px solid rgba(255, 255, 255, 0.56);
   border-radius: 5px;
   background: linear-gradient(145deg, rgba(8, 21, 33, 0.98), rgba(2, 14, 25, 0.95));
@@ -320,10 +377,42 @@ a {
   line-height: 1.45;
 }
 
+.consult-card h2 br {
+  display: none;
+}
+
+.consult-card h2,
+.consult-card > p,
+.consult-card small {
+  text-align: center;
+}
+
+.consult-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.consult-fields label:nth-child(-n + 3) {
+  grid-column: span 2;
+}
+
+.consult-fields label:nth-child(4),
+.consult-fields label:nth-child(5) {
+  grid-column: span 3;
+}
+
+.consult-fields label:nth-child(6) {
+  grid-column: 1 / -1;
+}
+
 .consult-card label {
   display: block;
-  margin-bottom: 9px;
+  margin: 0;
 }
+
+
 
 .hidden-field {
   display: none;
@@ -379,6 +468,12 @@ select {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.consult-fields + button {
+  display: flex;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
 .consult-card button:disabled {
@@ -729,6 +824,115 @@ blockquote footer {
   margin-top: 4px;
 }
 
+.faq {
+  padding: 48px 0 54px;
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.faq h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.14;
+  text-align: center;
+}
+
+.faq-intro {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -5px 6px 0 0;
+  border-right: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  transform: rotate(45deg);
+}
+
+.faq details[open] summary::after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+
+.faq summary:hover h3 {
+  color: var(--blue);
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.faq h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.faq-answer {
+  padding: 0 44px 20px 4px;
+  color: #344252;
+  line-height: 1.65;
+}
+
+.faq-answer p,
+.faq-answer ul,
+.faq-answer ol {
+  margin: 0 0 12px;
+}
+
+.faq-answer ul,
+.faq-answer ol {
+  padding-left: 20px;
+}
+
+.faq-answer ol li {
+  margin-bottom: 10px;
+}
+
+.faq-answer strong {
+  font-weight: 700;
+}
+
+.faq-answer a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
 .final-cta {
   color: #ffffff;
   background:
@@ -807,12 +1011,23 @@ blockquote footer {
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    min-height: 0;
   }
 
-  .hero-panel {
-    max-width: 440px;
+  /* Copy spans more of the banner on tablets, so the vignette reaches
+     further before fading out. */
+  .hero-bg::after {
+    background:
+      linear-gradient(90deg,
+        rgba(4, 18, 34, 0.95) 0%,
+        rgba(5, 22, 40, 0.88) 45%,
+        rgba(6, 26, 46, 0.62) 64%,
+        rgba(6, 28, 50, 0.22) 80%,
+        rgba(6, 28, 50, 0) 92%);
+  }
+
+  .consult-card {
+    max-width: 640px;
   }
 
   /* Single-column hero: the form sits below the copy, so swap the static
@@ -855,22 +1070,69 @@ blockquote footer {
 
   .hero {
     min-height: auto;
+    background: linear-gradient(180deg, #06182b 0%, var(--navy) 100%);
+  }
+
+  /* Mobile: compact header, headline, then a full-width bathroom photo,
+     then the rest of the copy on a solid blue background. */
+  .hero-bg {
+    display: none;
+  }
+
+  .hero-top {
+    align-items: center;
+    padding: 14px 0;
+  }
+
+  .hero-photo {
+    display: block;
+    order: -1;
+    position: relative;
+    width: 100vw;
+    margin: 18px calc(50% - 50vw) 0;
+    aspect-ratio: 5 / 4;
+    /* Leaves room for the header, headline and fixed contact bar, so the
+       stats on the photo stay above the fold on short screens. */
+    max-height: max(210px, calc(100svh - 310px));
+    overflow: hidden;
+  }
+
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 150px;
+    background: linear-gradient(180deg, rgba(6, 23, 41, 0), rgba(6, 23, 41, 0.86) 48%, rgb(6, 23, 41));
   }
 
   .hero-grid {
     min-height: auto;
-    gap: 28px;
-    padding: 24px 0 36px;
+    padding: 12px 0 36px;
   }
 
+  /* Headline first, photo second, then the eyebrow and remaining copy. */
   .hero-copy {
+    display: flex;
+    flex-direction: column;
     max-width: none;
     text-align: center;
   }
 
+  .hero h1 {
+    order: -2;
+  }
+
+  .hero-copy .lead {
+    margin-top: 12px;
+  }
+
+  .hero-cta {
+    align-self: stretch;
+  }
+
   .logo {
-    width: 190px;
-    margin: 0 auto 26px;
+    width: 150px;
+    margin: 0;
   }
 
   .eyebrow {
@@ -928,32 +1190,34 @@ blockquote footer {
     margin-bottom: 0;
   }
 
+  /* Sits over the bottom of the photo: one horizontal row. */
   .stats {
+    order: -1;
+    position: relative;
+    z-index: 1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    height: 88px;
+    margin: -92px 0 24px;
   }
 
-  .stats div {
-    min-height: 96px;
-    height: 100%;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    padding: 10px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 4px;
-    background: rgba(4, 14, 22, 0.58);
-    text-align: center;
-  }
-
+  .stats div,
   .stats div + div {
-    padding-left: 8px;
-    margin-top: 0;
+    min-height: 0;
+    padding: 0 8px;
+  }
+
+  .stats div:last-child {
+    border-right: 0;
   }
 
   .stats strong {
-    margin-bottom: 7px;
-    font-size: 28px;
+    margin-bottom: 6px;
+    font-size: 27px;
+  }
+
+  .stats small {
+    font-size: 12px;
+    line-height: 1.35;
   }
 
   .stars {
@@ -963,23 +1227,50 @@ blockquote footer {
     letter-spacing: 0;
   }
 
-  .hero-panel {
-    width: 100%;
-    max-width: 440px;
-    justify-self: center;
+  .top-contact {
+    height: auto;
+    padding: 0;
+    background: none;
   }
 
-  .top-contact {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    height: auto;
-    margin-bottom: 12px;
-    text-align: center;
+  .top-contact span {
+    display: none;
+  }
+
+  .top-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .consultation-section {
+    padding: 32px 0;
   }
 
   .consult-card {
+    max-width: 440px;
     padding: 24px 20px 18px;
+  }
+
+  .consult-card h2 br {
+    display: inline;
+  }
+
+  .consult-fields {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .consult-fields label:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .consult-fields + button {
+    max-width: none;
   }
 
   .consult-card h2,
@@ -1136,6 +1427,13 @@ blockquote footer {
   }
 }
 
+/* Larger headline at these widths, so the photo gives up a little more height. */
+@media (min-width: 481px) and (max-width: 760px) {
+  .hero-photo {
+    max-height: max(210px, calc(100svh - 390px));
+  }
+}
+
 @media (max-width: 480px) {
   .container {
     width: min(100% - 24px, 1180px);
@@ -1161,7 +1459,6 @@ blockquote footer {
   }
 
   .promise-grid,
-  .stats,
   .value-grid,
   .steps,
   .review-grid {
@@ -1175,11 +1472,6 @@ blockquote footer {
   .badges img {
     max-width: 88px;
     max-height: 72px;
-  }
-
-  .stats div {
-    min-height: 96px;
-    height: 100%;
   }
 
   .consult-card button,

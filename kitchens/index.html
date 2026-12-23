@@ -43,24 +43,34 @@
     <!-- End Google Tag Manager (noscript) -->
     <main>
       <section class="hero">
-        <div class="hero-bg"></div>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-top">
+          <a class="logo" href="#" aria-label="Adonis Kitchen and Bath home">
+            <img src="assets/client/adonis-logo.png" alt="Adonis Kitchen & Bath" />
+          </a>
+          <div class="top-contact">
+            <a href="tel:3307345727">&#9742; (330) 734-5727</a>
+            <span>&#9906; Hudson, OH</span>
+          </div>
+        </div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <a class="logo" href="#" aria-label="Adonis Kitchen and Bath home">
-              <img src="assets/client/adonis-logo.png" alt="Adonis Kitchen & Bath" />
-            </a>
             <p class="eyebrow">Premium Kitchen and Bathroom Remodeling In Hudson &amp; Northeast Ohio</p>
-            <h1>High-End Kitchens and Bathrooms.<br />Built Right.<br />Planned With Care.<br />Designed <em>Around You.</em></h1>
+            <h1>Beautifully Designed.<br />Expertly Crafted.<br />Built <em>Around You.</em></h1>
+            <!-- Mobile only: full-width kitchen photo directly below the headline. -->
+            <figure class="hero-photo">
+              <img src="assets/client/hero-yoder.jpg" alt="Custom kitchen remodel with dark green cabinetry, wood countertops, and a large island" width="1920" height="758" fetchpriority="high" />
+            </figure>
             <p class="lead">
-              Custom renovations for homeowners who value quality craftsmanship, clear expectations,
+              Custom design and renovations for homeowners who value quality craftsmanship, clear expectations,
               managed execution, and a process built to reduce costly surprises.
             </p>
-            <!-- Wide screens show the static cue pointing across to the form;
-                 stacked layouts show the button, which jumps down to it. -->
-            <p class="hero-cue">
+            <!-- Wide screens show the cue pointing down to the form below the
+                 banner; narrow screens show the full-width button instead. -->
+            <a class="hero-cue" href="#consultation">
               <span>Book Your Design Consultation</span>
-              <svg class="hero-cue-arrow" viewBox="0 0 72 16" aria-hidden="true" focusable="false"><path d="M1 8h62" /><path d="M55 1.5 63 8l-8 6.5" /></svg>
-            </p>
+              <svg class="hero-cue-arrow" viewBox="0 0 16 40" aria-hidden="true" focusable="false"><path d="M8 1v36" /><path d="M1.5 30 8 37l6.5-7" /></svg>
+            </a>
             <a class="hero-cta" href="#consultation">Book Your Design Consultation</a>
             <p class="fit-note">Clear scope, documented expectations, and managed communication before work begins.</p>
 
@@ -70,7 +80,7 @@
                 <p>Custom Designs Tailored To Your Home &amp; Lifestyle</p>
               </article>
               <article class="promise">
-                <span class="line-icon">&#9671;</span>
+                <span class="line-icon">&check;</span>
                 <p>Clear Scope Before Work Begins</p>
               </article>
               <article class="promise">
@@ -78,23 +88,23 @@
                 <p>Managed From Start To Finish</p>
               </article>
               <article class="promise">
-                <span class="line-icon">&#8599;</span>
+                <span class="line-icon">&check;</span>
                 <p>Premium Materials &amp; Expert Craftsmanship</p>
               </article>
             </div>
 
+            <!-- On mobile this row is overlaid on the bottom of the kitchen photo. -->
             <div class="stats">
               <div><strong>5.0</strong><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Google Rating</small></div>
               <div><strong>100+</strong><small>Google Reviews</small></div>
               <div><strong>4x</strong><small>Angi Super Service Award</small></div>
             </div>
           </div>
-          <div class="hero-panel">
+        </div>
+      </section>
 
-            <div class="top-contact">
-              <a href="tel:3307345727">&#9742; (330) 734-5727</a>
-              <span>&#9906; Hudson, OH</span>
-            </div>
+      <section class="consultation-section" aria-label="Free design consultation">
+        <div class="container">
             <form id="consultation" class="consult-card" name="kitchen and bathroom-consultation" action="/thank-you/?service=kitchens" method="post" netlify data-netlify="true" data-netlify-honeypot="bot-field">
               <input type="hidden" name="form-name" value="kitchen and bathroom-consultation" />
               <input type="hidden" name="lead_source" value="landing.adoniskitchenbath.com" />
@@ -107,18 +117,30 @@
               <input type="hidden" name="meta_fbc" value="" />
               <input type="hidden" name="meta_ua" value="" />
               <p class="hidden-field"><label>Do not fill this out if you are human: <input name="bot-field" /></label></p>
-              <h2>Book Your Free<br />Design Consultation</h2>
+              <h2>Book Your Free <br />Design Consultation</h2>
               <p>No pressure. No obligation. Just a clear conversation about your project, budget, and next steps.</p>
+              <div class="consult-fields">
               <label><span>Full Name</span><input name="name" type="text" placeholder="Full Name" required /></label>
               <label><span>Phone Number</span><input name="phone" type="tel" placeholder="Phone Number" required /></label>
               <label><span>Email Address</span><input name="email" type="email" placeholder="Email Address" required /></label>
               <label><span>Project Type</span><select name="project" required><option value="">Project Type</option><option>Full kitchen remodel</option><option>Kitchen layout redesign</option><option>Cabinetry and finish upgrade</option></select></label>
               <label><span>Estimated Budget</span><select name="budget" required><option value="">Estimated Budget</option><option>$20k-$40k</option><option>$40k-$70k</option><option>$70k+</option><option>Not sure yet</option></select></label>
               <label><span>Project Details</span><textarea name="message" placeholder="Tell us about your project..."></textarea></label>
+              </div>
               <button type="submit">Get My Free Consultation</button>
               <p class="form-status" role="status" aria-live="polite"></p>
               <small>&#128274; No spam. No pressure. We'll only contact you about your remodeling project.</small>
             </form>
+        </div>
+      </section>
+
+      <section class="reviews">
+        <div class="container">
+          <h2>WHAT HOMEOWNERS ARE SAYING</h2>
+          <div class="review-grid">
+            <article><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"They did an excellent job on the kitchen update, with helpful material guidance and top-notch customer service."</p><footer><strong>- Anthony Zimmerman</strong><small>Kitchen Remodel Client</small></footer></article>
+            <article><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"These guys delivered. The team turned our ideas into a finished reality while staying responsive."</p><footer><strong>- April Bollinger</strong><small>Kitchen Remodel Client</small></footer></article>
+            <article><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Professional, knowledgeable, prompt, and easy to work with throughout the remodel."</p><footer><strong>- Danielle B</strong><small>Kitchen Remodel Client</small></footer></article>
           </div>
         </div>
       </section>
@@ -161,7 +183,7 @@
             <p class="meta"><strong>What changed:</strong> Custom cabinetry | Larger island | Improved lighting | Better hosting space</p>
           </article>
           <article class="project-card">
-            <img src="assets/client/complete-kitchen-renovation.jpg" alt="Warm and inviting kitchen renovation" />
+            <img src="assets/client/complete-renovation-kitchen.jpg" alt="Renovated kitchen with warm wood cabinetry, a large dark-wood island, and pendant lighting" />
             <h3>Complete Renovation</h3>
             <p>A full renovation focused on better workflow, storage, finishes, and long-term everyday comfort.</p>
             <p class="meta"><strong>What changed:</strong> Better layout | Premium finishes | Custom storage | Updated surfaces</p>
@@ -200,13 +222,77 @@
         </div>
       </section>
 
-      <section class="reviews">
+      <section id="faqs" class="faq">
         <div class="container">
-          <h2>WHAT HOMEOWNERS ARE SAYING</h2>
-          <div class="review-grid">
-            <article><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"They did an excellent job on the kitchen update, with helpful material guidance and top-notch customer service."</p><footer><strong>- Anthony Zimmerman</strong><small>Kitchen Remodel Client</small></footer></article>
-            <article><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"These guys delivered. The team turned our ideas into a finished reality while staying responsive."</p><footer><strong>- April Bollinger</strong><small>Kitchen Remodel Client</small></footer></article>
-            <article><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Professional, knowledgeable, prompt, and easy to work with throughout the remodel."</p><footer><strong>- Danielle B</strong><small>Kitchen Remodel Client</small></footer></article>
+          <h2>Kitchen Remodeling FAQs</h2>
+          <p class="faq-intro">Considering a kitchen renovation? Here are answers to some of the questions we’re most often asked about our process, payments, financing and service area.</p>
+          <div class="faq-list">
+            <details>
+              <summary><h3>What happens during the initial consultation?</h3></summary>
+              <div class="faq-answer">
+                <ol>
+                  <li><strong>Initial conversation:</strong> We’ll start with a brief conversation by phone or email to learn more about your project, understand what you’re looking to achieve and establish whether we’re a good fit.</li>
+                  <li><strong>Home visit:</strong> If everything looks suitable, we’ll arrange a visit to your home to see your existing kitchen and understand the space.</li>
+                  <li><strong>Discuss your vision:</strong> We’ll talk through your ideas, requirements and goals for the renovation, exploring potential design possibilities, materials and finishes.</li>
+                  <li><strong>Initial budget:</strong> Based on what we’ve discussed, we’ll provide an initial investment range so you have a better understanding of what your project might involve.</li>
+                </ol>
+                <p>There’s no pressure or obligation. It’s simply an opportunity to explore your ideas, ask questions and see how Adonis Kitchen &amp; Bath can help bring your vision to life.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>Why choose Adonis Kitchen &amp; Bath?</h3></summary>
+              <div class="faq-answer">
+                <p>We take pride in our work and want you to be delighted with the finished result. We’ll work with you throughout the project to create the custom kitchen you’ve envisioned, making the process as straightforward as possible while giving you as much involvement as you’d like.</p>
+                <p>If you enjoy choosing every detail, we’re happy to work with your selections and take care of the installation. If you’d rather leave the decisions to us, simply share the style and look you have in mind and we can guide the design and selections for you.</p>
+                <p>Adonis Kitchen &amp; Bath has also earned the Angi Super Service Award for three consecutive years. The award recognises home service professionals who meet Angi’s eligibility requirements for customer ratings, reviews and good standing.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>How do payments work?</h3></summary>
+              <div class="faq-answer">
+                <p>A typical full-remodelling project is divided into five payments, each due when an agreed stage of work has been completed. The usual stages are:</p>
+                <ul>
+                  <li>Project agreement and signing</li>
+                  <li>Completion of demolition</li>
+                  <li>Completion of rough-ins, including electrical, plumbing and HVAC work</li>
+                  <li>Completion of flooring, trim and cabinetry</li>
+                  <li>Completion of the final punch list and your sign-off</li>
+                </ul>
+                <p>During the design stage, we’ll establish whether we’ll be purchasing materials on your behalf, such as faucets and tile. Our proposal includes allowances based on typical client selections. If your choices come in under the allowance, the difference is credited towards your final payment. If they exceed it, we’ll agree the additional amount through a change order.</p>
+                <p>Where we’re supplying your selected materials, payment for those materials may be required with the initial project payment so everything can be ordered and ready before work begins. Your project proposal will set out the applicable payment schedule and allowances.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>Do you offer financing?</h3></summary>
+              <div class="faq-answer">
+                <p>We can put you in touch with financing providers and options that may be available to help fund your kitchen renovation. Speak to our team during your consultation and we’ll be happy to discuss the options and help you take the next step.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>Are you insured?</h3></summary>
+              <div class="faq-answer">
+                <p>Yes. Adonis Kitchen &amp; Bath is insured, and we can provide proof of insurance upon request.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>How soon can you begin my project?</h3></summary>
+              <div class="faq-answer">
+                <p>Good planning is an important part of a successful renovation. We can usually arrange an initial design consultation within a few weeks. This stage may include help with material selections, a 3D rendering and a technical evaluation of your project.</p>
+                <p>The construction start date is generally a few months later, depending on the project and our schedule. We’ll discuss the likely timing with you during the planning process.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>How can I request a consultation for my project?</h3></summary>
+              <div class="faq-answer">
+                <p>Simply complete our <a href="#consultation">enquiry form</a> to get in touch. Wherever you are in the planning process, we’d be happy to hear about your ideas and discuss how we can help with your kitchen renovation.</p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>What areas do you serve?</h3></summary>
+              <div class="faq-answer">
+                <p>We’re based in Akron, Ohio, and serve homeowners across the surrounding communities. Our service area extends approximately from Medina to Charlestown, and from Warrensville Heights to Richville, including Hudson, Fairlawn, Bath, Montrose, Tallmadge, Twinsburg, Aurora, Streetsboro, Hinckley, Brecksville, Mantua, Rootstown, Green, Canal Fulton, Louisville, Wadsworth, Copley, Uniontown, Kent, Solon and North Royalton. If you’re unsure whether your home is within our service area, please get in touch.</p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
